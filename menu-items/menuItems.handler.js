@@ -10,10 +10,10 @@ async function getAllMenuItems(req, res) {
     try {
         const page = parseInt(req.query.page, 10) || 1;
         const limit = parseInt(req.query.limit, 10) || 15;
+        const category = req.query.category || '';  // ← ADD THIS
 
-        const result = await menuItemsService.getAllMenuItems({ page, limit });
+        const result = await menuItemsService.getAllMenuItems({ page, limit, category });
 
-        // If paginated, result is { data, totalCount, page, limit, totalPages }
         if (page && limit) {
             return sendSuccess(res, {
                 menuItems: result.data,
@@ -26,7 +26,6 @@ async function getAllMenuItems(req, res) {
             });
         }
 
-        // Non-paginated — return plain array
         return sendSuccess(res, { menuItems: result });
     } catch (error) {
         console.error('Error fetching menu items:', {

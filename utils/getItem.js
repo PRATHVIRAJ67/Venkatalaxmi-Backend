@@ -14,13 +14,23 @@ const { supabase } = require('../config/supabase');
  * @throws {Error} if the query fails
  */
 async function getItem(tableName, options = {}) {
-    const { select = '*', orderBy, ascending = true, page, limit } = options;
+    const { select = '*', orderBy, ascending = true, page, limit, filters } = options;
+    //                                                                ↑ ADD THIS
 
     const isPaginated = page != null && limit != null;
 
     let query = supabase
         .from(tableName)
         .select(select, isPaginated ? { count: 'exact' } : {});
+
+    // ← ADD THIS BLOCK: Apply any filters (e.g. { category: 'menu-starters' })
+    if (filters && typeof filters === 'object') {
+        for (const [column, value] of Object.entries(filters)) {
+            if (value) {
+                query = query.eq(column, value);
+            }
+        }
+    }
 
     if (orderBy) {
         query = query.order(orderBy, { ascending });

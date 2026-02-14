@@ -8,14 +8,17 @@ const { getItem } = require('../utils/getItem');
  * @param {number} [options.limit] — items per page
  * @returns {Promise<object|Array>} paginated result or plain array
  */
-async function getAllMenuItems({ page, limit } = {}) {
+async function getAllMenuItems({ page, limit, category } = {}) {
     try {
-        const result = await getItem('menu_items', { page, limit });
+        const filters = {};
+        if (category) {
+            filters.category = category;
+        }
+        const result = await getItem('menu_items', { page, limit, filters });
         return result;
     } catch (error) {
         console.error('menuItems.service - getAllMenuItems error:', error.message);
         throw error;
     }
 }
-
 module.exports = { getAllMenuItems };
