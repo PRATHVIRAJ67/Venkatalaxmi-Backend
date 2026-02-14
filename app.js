@@ -9,6 +9,8 @@ const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const { initRazorpay } = require('./config/razorpay');
 const paymentRoutes = require('./payment/payment.routes');
 const chatRoutes = require('./chat/chat.routes');
+const menuItemsRoutes = require('./menu-items');
+const ordersRoutes = require('./orders');
 
 // Initialize Express app
 const app = express();
@@ -39,6 +41,8 @@ app.get('/ping', (_req, res) => {
 // --- Feature routes ---
 app.use('/api', paymentRoutes);
 app.use('/api', chatRoutes);
+app.use('/api', menuItemsRoutes);
+app.use('/api', ordersRoutes);
 
 // --- Error handling ---
 app.use(errorHandler);
