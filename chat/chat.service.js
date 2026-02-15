@@ -63,7 +63,7 @@ async function getChatReply(message) {
     const groqResponse = await axios.post(
         'https://api.groq.com/openai/v1/chat/completions',
         {
-            model: 'llama3-8b-8192',
+            model: 'llama-3.3-70b-versatile',
             messages: promptMessages,
         },
         {
