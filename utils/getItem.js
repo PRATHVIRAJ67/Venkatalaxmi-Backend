@@ -45,7 +45,6 @@ async function getItem(tableName, options = {}) {
     const { data, error, count } = await query;
 
     if (error) {
-        console.error(`Error fetching from "${tableName}":`, error.message);
         throw new Error(error.message);
     }
 
@@ -77,7 +76,6 @@ async function insertItem(tableName, rowData) {
         .select();
 
     if (error) {
-        console.error(`Error inserting into "${tableName}":`, error.message);
         throw new Error(error.message);
     }
 

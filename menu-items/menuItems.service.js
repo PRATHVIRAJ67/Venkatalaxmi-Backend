@@ -17,7 +17,6 @@ async function getAllMenuItems({ page, limit, category } = {}) {
         const result = await getItem('menu_items', { page, limit, filters });
         return result;
     } catch (error) {
-        console.error('menuItems.service - getAllMenuItems error:', error.message);
         throw error;
     }
 }

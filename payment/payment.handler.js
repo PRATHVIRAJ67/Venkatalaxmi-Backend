@@ -6,10 +6,7 @@ const { sendSuccess, sendError } = require('../utils/response');
  */
 async function createOrder(req, res) {
     try {
-        console.log('Create order request received:', {
-            body: { ...req.body, amount: req.body.amount },
-            timestamp: new Date().toISOString(),
-        });
+
 
         const {
             amount,
@@ -35,19 +32,11 @@ async function createOrder(req, res) {
         );
         const calculatedAmountInPaise = Math.round(calculatedAmount * 100);
 
-        console.log('Amount verification:', {
-            provided: amount,
-            calculated: calculatedAmount,
-            calculatedInPaise: calculatedAmountInPaise,
-        });
+
 
         const TOLERANCE = 100; // 1 rupee tolerance
         if (Math.abs(amount - calculatedAmountInPaise) > TOLERANCE) {
-            return sendError(res, 'Amount verification failed', 400, JSON.stringify({
-                provided: amount,
-                calculated: calculatedAmountInPaise,
-                difference: Math.abs(amount - calculatedAmountInPaise),
-            }));
+            return sendError(res, 'Amount verification failed', 400);
         }
 
         // --- Create order ---
@@ -66,12 +55,7 @@ async function createOrder(req, res) {
             receipt: order.receipt,
         });
     } catch (error) {
-        console.error('Error creating order:', {
-            message: error.message,
-            stack: error.stack,
-            timestamp: new Date().toISOString(),
-        });
-        return sendError(res, 'Failed to create order', 500, error.message);
+        return sendError(res, 'Failed to create order', 500);
     }
 }
 
@@ -80,12 +64,7 @@ async function createOrder(req, res) {
  */
 async function verifyPayment(req, res) {
     try {
-        console.log('Payment verification request received:', {
-            timestamp: new Date().toISOString(),
-            hasOrderId: !!req.body.orderId,
-            hasPaymentId: !!req.body.paymentId,
-            hasSignature: !!req.body.signature,
-        });
+
 
         const { orderId, paymentId, signature } = req.body;
 
@@ -103,19 +82,10 @@ async function verifyPayment(req, res) {
         const isValid = paymentService.verifyPaymentSignature(orderId, paymentId, signature);
 
         if (!isValid) {
-            console.warn('Payment verification failed — signature mismatch:', {
-                orderId,
-                paymentId,
-                timestamp: new Date().toISOString(),
-            });
             return res.status(400).json({ error: 'Invalid payment signature', verified: false });
         }
 
-        console.log('Payment verified successfully:', {
-            orderId,
-            paymentId,
-            timestamp: new Date().toISOString(),
-        });
+
 
         return sendSuccess(res, {
             verified: true,
@@ -125,16 +95,9 @@ async function verifyPayment(req, res) {
             timestamp: new Date().toISOString(),
         });
     } catch (error) {
-        console.error('Error verifying payment:', {
-            message: error.message,
-            stack: error.stack,
-            timestamp: new Date().toISOString(),
-        });
         return res.status(500).json({
             error: 'Failed to verify payment',
-            verified: false,
-            details:
-                process.env.NODE_ENV === 'development' ? error.message : 'Internal server error',
+            verified: false
         });
     }
 }
@@ -148,8 +111,7 @@ async function getPaymentDetails(req, res) {
         const payment = await paymentService.fetchPaymentDetails(paymentId);
         return sendSuccess(res, { payment });
     } catch (error) {
-        console.error('Error fetching payment details:', error);
-        return sendError(res, 'Failed to fetch payment details', 500, error.message);
+        return sendError(res, 'Failed to fetch payment details', 500);
     }
 }
 

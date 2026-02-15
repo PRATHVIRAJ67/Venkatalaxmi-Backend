@@ -23,16 +23,8 @@ function calculateOrderAmount(items, deliveryOption, deliveryFee, discount) {
             deliveryOption === 'delivery' ? parseFloat(deliveryFee) || 0 : 0;
         const total = subtotal - discountAmount + deliveryAmount;
 
-        console.log('Amount calculation:', {
-            subtotal,
-            discountAmount,
-            deliveryAmount,
-            total,
-        });
-
         return Math.max(total, 0);
     } catch (error) {
-        console.error('Error calculating order amount:', error);
         return 0;
     }
 }
@@ -62,14 +54,7 @@ async function createRazorpayOrder(amount, currency, metadata = {}) {
         },
     };
 
-    console.log('Creating Razorpay order with options:', orderOptions);
     const order = await razorpay.orders.create(orderOptions);
-
-    console.log('Razorpay order created successfully:', {
-        id: order.id,
-        amount: order.amount,
-        currency: order.currency,
-    });
 
     return order;
 }
@@ -93,11 +78,7 @@ function verifyPaymentSignature(orderId, paymentId, signature) {
         .update(text)
         .digest('hex');
 
-    console.log('Signature comparison:', {
-        providedPreview: signature.substring(0, 10) + '...',
-        generatedPreview: generated.substring(0, 10) + '...',
-        match: generated === signature,
-    });
+
 
     return generated === signature;
 }

@@ -3,20 +3,9 @@
  * Catches unhandled errors thrown in route handlers.
  */
 function errorHandler(error, req, res, _next) {
-    console.error('Unhandled error:', {
-        message: error.message,
-        stack: error.stack,
-        url: req.url,
-        method: req.method,
-        timestamp: new Date().toISOString(),
-    });
-
     res.status(500).json({
         error: 'Internal server error',
-        details:
-            process.env.NODE_ENV === 'development'
-                ? error.message
-                : 'Something went wrong',
+        details: 'Something went wrong',
     });
 }
 

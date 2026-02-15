@@ -28,12 +28,7 @@ async function getAllMenuItems(req, res) {
 
         return sendSuccess(res, { menuItems: result });
     } catch (error) {
-        console.error('Error fetching menu items:', {
-            message: error.message,
-            stack: error.stack,
-            timestamp: new Date().toISOString(),
-        });
-        return sendError(res, 'Failed to fetch menu items', 500, error.message);
+        return sendError(res, 'Failed to fetch menu items', 500);
     }
 }
 

@@ -17,12 +17,7 @@ async function insertOrder(req, res) {
 
         return sendSuccess(res, { order: result }, 201);
     } catch (error) {
-        console.error('Error inserting order:', {
-            message: error.message,
-            stack: error.stack,
-            timestamp: new Date().toISOString(),
-        });
-        return sendError(res, 'Failed to insert order', 500, error.message);
+        return sendError(res, 'Failed to insert order', 500);
     }
 }
 

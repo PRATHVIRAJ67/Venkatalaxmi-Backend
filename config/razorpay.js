@@ -11,7 +11,7 @@ function initRazorpay() {
 
     try {
         if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-            console.warn('Razorpay credentials not found in environment variables');
+
             return null;
         }
 
@@ -20,10 +20,9 @@ function initRazorpay() {
             key_secret: process.env.RAZORPAY_KEY_SECRET,
         });
 
-        console.log('Razorpay initialized successfully');
+
         return razorpay;
     } catch (error) {
-        console.error('Failed to initialize Razorpay:', error.message);
         return null;
     }
 }
