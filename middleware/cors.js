@@ -8,8 +8,8 @@ function createCorsMiddleware() {
         origin: [
             process.env.FRONTEND_URL || 'http://localhost:3000',
             'http://192.168.0.104:3000',
-            // Add your Vercel frontend URL here when deployed
-            // 'https://your-frontend.vercel.app'
+            'https://www.venkatalaxmimess.in',
+            'https://venkatalaxmimess.in',
         ],
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
