@@ -15,6 +15,7 @@ async function chat(req, res) {
         const reply = await chatService.getChatReply(message);
         return sendSuccess(res, { reply });
     } catch (error) {
+        console.error('Chat Bot Error:', error.response?.data || error.message);
         return sendError(res, 'Failed to fetch from Groq API', 500);
     }
 }
