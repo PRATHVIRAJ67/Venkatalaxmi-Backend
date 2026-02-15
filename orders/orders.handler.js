@@ -15,7 +15,11 @@ async function insertOrder(req, res) {
 
         const result = await ordersService.insertOrder(orderData);
 
-        return sendSuccess(res, { order: result }, 201);
+        const orderId = result && result.length > 0 ? result[0].order_id : null;
+        return sendSuccess(res, {
+            message: 'Order placed successfully',
+            orderId
+        }, 201);
     } catch (error) {
         return sendError(res, 'Failed to insert order', 500);
     }

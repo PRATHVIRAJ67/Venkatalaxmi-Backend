@@ -92,7 +92,6 @@ async function verifyPayment(req, res) {
             orderId,
             paymentId,
             message: 'Payment verified successfully',
-            timestamp: new Date().toISOString(),
         });
     } catch (error) {
         return res.status(500).json({
