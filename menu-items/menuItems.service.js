@@ -8,11 +8,14 @@ const { getItem } = require('../utils/getItem');
  * @param {number} [options.limit] — items per page
  * @returns {Promise<object|Array>} paginated result or plain array
  */
-async function getAllMenuItems({ page, limit, category } = {}) {
+async function getAllMenuItems({ page, limit, category, Active } = {}) {
     try {
         const filters = {};
         if (category) {
             filters.category = category;
+        }
+        if (Active) {
+            filters.Active = Active;
         }
         const result = await getItem('menu_items', { page, limit, filters });
         return result;

@@ -11,8 +11,9 @@ async function getAllMenuItems(req, res) {
         const page = parseInt(req.query.page, 10) || 1;
         const limit = parseInt(req.query.limit, 10) || 15;
         const category = req.query.category || '';  // ← ADD THIS
+        const Active = 'yes';
 
-        const result = await menuItemsService.getAllMenuItems({ page, limit, category });
+        const result = await menuItemsService.getAllMenuItems({ page, limit, category, Active });
 
         if (page && limit) {
             return sendSuccess(res, {
